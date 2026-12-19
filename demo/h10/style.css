@@ -1,0 +1,113 @@
+/* Shared primitives only: reset, accessibility helpers, print. No layout. */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 1.5rem; }
+body { margin: 0; overflow-wrap: break-word; }
+img, picture { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote, pre { margin: 0; }
+ul, ol { padding: 0; }
+a { color: inherit; }
+cite { font-style: inherit; }
+pre { overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.skip {
+  position: absolute; left: 0.75rem; top: -4rem; z-index: 10;
+  padding: 0.6rem 0.9rem; background: #fff; color: #111; border: 2px solid #111;
+  font: 600 1rem/1.2 system-ui, sans-serif; text-decoration: none;
+}
+.skip:focus { top: 0.75rem; }
+.vh {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 1px; }
+main:focus { outline: none; }
+:target { scroll-margin-top: 1.5rem; }
+
+
+@media print {
+  html { font-size: 11pt; }
+  body { background: #fff !important; color: #000 !important; }
+  .skip, nav, .no-print { display: none !important; }
+  a { color: inherit !important; text-decoration: none !important; }
+  h1, h2, h3 { break-after: avoid; }
+  li, .pub, figure, .note { break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main a[href^="http"]:not(.doi)::after { content: " <" attr(href) ">"; font-size: 0.85em; word-break: break-all; }
+  img { max-width: 60% !important; }
+}
+
+/* H10 · Quiet Internet. System fonts only; nothing to download. */
+.h10 {
+  --ink: #161616;
+  --soft: #4d4d4d;
+  --rule: #c9c9c9;
+  --link: #0b3fae;
+  --visited: #5b2a86;
+  background: #fff;
+  color: var(--ink);
+  font: 1.0625rem/1.55 Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+}
+.h10 .page { max-width: 41rem; margin: 0 0 0 clamp(0rem, 16vw - 4rem, 14rem); padding: 1.4rem 1.25rem 3rem; }
+.h10 a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+.h10 a:visited { color: var(--visited); }
+.h10 a:hover { text-decoration-thickness: 2px; }
+.h10 .me { font-weight: 700; }
+
+.h10 .top { font-size: 0.94em; padding-bottom: 0.7rem; border-bottom: 1px solid var(--rule); line-height: 1.9; }
+.h10 .top [aria-current] { font-weight: 700; }
+
+.h10 h1 { font-size: 1.95rem; line-height: 1.15; margin: 1.5rem 0 0.75rem; letter-spacing: -0.005em; text-wrap: balance; }
+.h10 h2 { font-size: 1.18rem; line-height: 1.25; margin: 1.9rem 0 0.4rem; }
+.h10 p + p, .h10 ul + p, .h10 dl + p, .h10 p + ul, .h10 table + h2 { margin-top: 0.7rem; }
+.h10 ul { padding-left: 1.2rem; }
+.h10 li + li { margin-top: 0.3rem; }
+.h10 .portrait { float: right; width: 8.5rem; height: auto; margin: 0.3rem 0 0.6rem 1.5rem; }
+.h10 h2 { clear: none; }
+.h10 .state { color: var(--soft); font-style: italic; }
+
+.h10 .papers { list-style: none; padding: 0; }
+.h10 .papers li { display: grid; grid-template-columns: 6.6rem 1fr; gap: 0 0.6rem; }
+.h10 .papers li + li { margin-top: 0.4rem; }
+.h10 .where { white-space: nowrap; }
+
+.h10 dt { margin-top: 0.85rem; font-weight: 700; }
+.h10 dd { margin: 0.1rem 0 0; }
+
+.h10 .crumb { margin-top: 1.2rem; font-size: 0.94em; }
+.h10 .crumb + h1 { margin-top: 0.4rem; }
+.h10 .meta { color: var(--soft); font-style: italic; margin-bottom: 0.7rem; }
+.h10 .meta a { font-style: normal; }
+.h10 .facts { border-collapse: collapse; margin-top: 1rem; font-size: 0.95em; width: 100%; }
+.h10 .facts th, .h10 .facts td { text-align: left; vertical-align: top; padding: 0.28rem 0; border-top: 1px solid var(--rule); }
+.h10 .facts tr:last-child th, .h10 .facts tr:last-child td { border-bottom: 1px solid var(--rule); }
+.h10 .facts th { font-weight: 400; color: var(--soft); width: 11rem; padding-right: 1rem; }
+.h10 .aside { font-size: 0.93em; line-height: 1.5; color: var(--soft); border-left: 3px solid var(--rule); padding-left: 0.8rem; margin-top: 0.6rem; }
+.h10 .aside b { color: var(--ink); }
+.h10 figure { margin: 1rem 0 0.3rem; }
+.h10 figure img { border: 1px solid var(--rule); }
+.h10 figcaption { font-size: 0.92em; color: var(--soft); margin-top: 0.35rem; }
+
+.h10 .cites { list-style: none; padding: 0; }
+.h10 .cites li + li { margin-top: 1rem; }
+.h10 .cites .t { font-weight: 700; }
+.h10 .cites cite, .h10 .c-venue { font-style: italic; }
+.h10 .cites .more { margin-top: 0.15rem; font-size: 0.94em; }
+.h10 .doi { overflow-wrap: anywhere; }
+.h10 details { margin-top: 0.2rem; font-size: 0.94em; }
+.h10 summary { cursor: pointer; color: var(--link); width: fit-content; }
+.h10 pre { font: 0.82rem/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: #f5f5f3; border: 1px solid var(--rule); padding: 0.6rem 0.75rem; margin-top: 0.35rem; }
+.h10 .back { margin-top: 2rem; }
+
+.h10 footer { margin-top: 2.5rem; padding-top: 0.7rem; border-top: 1px solid var(--rule); font-size: 0.9em; color: var(--soft); clear: both; }
+
+@media (max-width: 30em) {
+  .h10 .portrait { width: 5.5rem; margin-left: 1rem; }
+  .h10 h1 { font-size: 1.7rem; }
+  .h10 .papers li { grid-template-columns: 1fr; }
+  .h10 .papers .where { font-size: 0.92em; color: var(--soft); }
+  .h10 .facts th { width: 40%; }
+}
+@media print {
+  .h10 .page { margin: 0; max-width: none; padding: 0; }
+  .h10 details { display: none; }
+}
