@@ -133,55 +133,12 @@ body:not(.f-columns) .n09{display:flex;flex-wrap:wrap;gap:0 1.6em}body:not(.f-co
 .c01.pubs li{padding-left:0;text-indent:0;margin-bottom:.75em}
 .c01.research a b,.c01.tools a b{font-weight:400}
 
-/* 02 The Professor's Homepage */
-.ident{display:flex;gap:var(--gap);align-items:flex-start}.ident .photo{float:none!important;margin:0!important;flex:none}
-.ph-right .ident{flex-direction:row-reverse;justify-content:space-between}
-.ident p{margin:0 0 .55em;line-height:1.45}.ident p:last-child{margin:0}.ident .name{margin-top:-.08em}
-@media(max-width:480px){.ident{gap:18px}.q .ident .photo{width:min(var(--ph),92px)}.ident .who{min-width:0;overflow-wrap:anywhere}.ident .name{font-size:min(var(--name),26px)}}
-.c02 h2,.d02 .inner h2{font-weight:700}
-.c02.pubs li,.c02.tools li{margin-bottom:.7em}
-
-/* 03 The Academic Letter: indents instead of gaps, as in a printed book */
-.i03 .name,.d03 .name{font-weight:400;font-style:italic}
-.book .open>.intro.s{margin-top:var(--int)}
-.i03 .intro .open{margin-bottom:1em}
-.c03.s>p.j,.i03 .intro p.j+p.j:not(.open+p),.e03 p.j{text-indent:1.5em}
-.n03{font-style:italic;font-size:.88em}
-.sig{margin:1.1em 0 0!important;font-style:italic;font-size:1.15em}.when{font-size:.84em;margin-top:.1em!important}
-.book .c03.research+.s:not(.c03),.book .s:not(.c03):not(.intro){margin-top:26px}
-
-/* 04 The Research Index */
-.d04 p.j{max-width:640px}
-.index{margin:0}.index>div{display:grid;grid-template-columns:17em minmax(0,1fr);column-gap:1em;margin:0 0 .14em}
-.index dt{padding-left:1.1em;text-indent:-1.1em}.index dd{margin:0}
-.index.k>div,.c04 .bib .e{grid-template-columns:8.6em minmax(0,1fr)}.c04 .bib .e{margin-bottom:.14em}.d04 .inner h2{font-weight:400;font-style:italic}
-.pg-publications .c04 .bib .e{margin-bottom:.7em}
-.c04 h2{font-weight:400;font-style:italic}.c04 .index+h2{margin-top:var(--sec)}
-@media(min-width:760px){.d04 .s.c04:not(.intro){display:grid;grid-template-columns:7.2em minmax(0,1fr);column-gap:1em;row-gap:calc(var(--sec)*.7)}.d04 .s.c04 h2{margin:0!important;line-height:inherit}.d04 .c04>.photo{grid-column:2}.d04.pg-publications .s.c04{display:block}}
-@media(max-width:620px){.index>div,.index.k>div{grid-template-columns:1fr;margin-bottom:.45em}.index dd{padding-left:1.1em}.c04 .bib .e{margin-bottom:.45em}.n04{grid-template-columns:4.4em minmax(0,1fr)}}
-
-/* 05 The Annotated Academic */
-.c05 h2,.d05 .inner h2{font-weight:400;font-style:italic;font-size:calc(var(--h2)*1.08)}
-.c05 .row .main p{margin-bottom:0}
-.first>.note{display:flow-root;border:0;padding:0}
-
 /* 06 The Internet of 1998 */
 .mid{text-align:center}.mid .photo{float:none!important;margin:10px auto 12px!important}.mid p{line-height:1.35}
 .n-left .mid{text-align:left}.n-left .mid .photo{margin-left:0!important}.n-left .n06{text-align:left}
 .i06 .n06,.d06 .n06{border-block:1px solid #8a8a8a;padding:6px 0;margin-top:12px}
 .c06 ul{padding-left:1.7em;margin:0}.c06 li{margin:0 0 .4em;padding:0;text-indent:0}.c06 .pl{list-style:disc}.c06 ul+p{margin-top:.6em}
 .e06{border-top:1px solid #8a8a8a;padding-top:9px}.e06 address{font-style:italic}
-
-/* 07 The Personal Bibliography */
-.c07 .n{font-size:.95em}
-.c07 .bib .e{margin-bottom:calc(var(--pg) + .15em)}.c07 .bib.y .e{grid-template-columns:7.2em minmax(0,1fr)}
-@media(max-width:480px){.c07 .bib .e,.c07 .bib.y .e,.c04 .bib .e{grid-template-columns:1fr}.c07 .lab,.c04 .lab{font-weight:700}}
-.c07 .t{font-size:1.04em}
-
-/* 08 The Working Notebook */
-.c08 h2{font-weight:700}
-.c08 h3{font-weight:400;font-style:italic;font-size:1.04em;line-height:1.42;margin:.95em 0 .22em;text-wrap:pretty}
-.c08 h2+h3{margin-top:0}
 
 /* 09 The Academic Directory */
 .plain{margin:0}.plain dt{margin:0}.plain dd{margin:0 0 .6em}.plain dd:last-child{margin:0}
