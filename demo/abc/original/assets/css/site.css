@@ -1,0 +1,1339 @@
+/*
+ * Monica Kodwani — production stylesheet.
+ *
+ * Warm editorial research portfolio. Hierarchy comes from typography,
+ * whitespace, and scale — not from boxes. Tinted panels and pills are
+ * reserved for a small number of deliberate uses (findings, role insets,
+ * status pills). Fraunces for display type, system sans for body, system
+ * mono for micro-labels.
+ *
+ * Contrast (WCAG relative luminance, computed):
+ *   Light: ink #211b14 on bg #faf7f2 ≈ 15.4:1; body #423b33 ≈ 10.3:1;
+ *          muted #6b6157 ≈ 5.7:1; accent #a04a28 on bg = 5.6:1,
+ *          on tint #f2ece3 = 5.1:1; white on accent fill = 6.0:1;
+ *          control borders #8d7c64 ≈ 3.8:1 (non-text);
+ *          status pills (fg on tint) 5.9–7.0:1.
+ *   Dark:  ink #f2f0ed on bg #191819 ≈ 15.6:1; body #d9d6d2 ≈ 12.2:1;
+ *          muted #a7a29d ≈ 7.0:1; accent #e59b77 on bg = 7.8:1;
+ *          #191819 on accent fill = 7.8:1; control borders ≈ 3.3:1;
+ *          status pills (fg on tint) 6.7–8.2:1.
+ *
+ * Contents:
+ *   1. Tokens (light + dark)
+ *   2. Reset and base typography
+ *   3. Utilities (skip link, kickers, section openers, status pills)
+ *   4. Header and navigation
+ *   5. Buttons and links
+ *   6. Hero and portrait
+ *   7. How I work (study / build / apply)
+ *   8. Featured projects and supporting work (home)
+ *   9. Closing section (home)
+ *  10. Projects page (index + case studies)
+ *  11. Publications page (bibliography rows)
+ *  12. CV page
+ *  13. Footer
+ *  14. Load-error callout
+ *  15. Responsive
+ *  16. Reduced motion
+ */
+
+/* ---------- 0. Display face (self-hosted, SIL OFL — see assets/fonts) ---------- */
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("../fonts/fraunces/fraunces-latin-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Fraunces";
+  src: url("../fonts/fraunces/fraunces-latin-italic-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ---------- 1. Tokens ---------- */
+
+:root {
+  color-scheme: light;
+  --bg: #faf7f2;
+  --tint: #f2ece3;
+  --ink: #211b14;
+  --body: #423b33;
+  --muted: #6b6157;
+  --accent: #a04a28;
+  --accent-ink: #ffffff;
+  --rule: #e4dccd;
+  --rule-strong: #c7baa5;
+  --control-border: #8d7c64;
+  /* Status-pill tints (text on tint computed ≥ 4.5:1 in both themes) */
+  --st-published-bg: #e2ecdc;
+  --st-published-fg: #3a5428;
+  --st-open-bg: #f5e3d5;
+  --st-open-fg: #8a3d1f;
+  --st-analysis-bg: #f1e6c8;
+  --st-analysis-fg: #6b5310;
+  --st-recruiting-bg: #eae5dc;
+  --st-recruiting-fg: #5c544a;
+  --serif: "Fraunces", ui-serif, Georgia, Cambria, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --container: 68rem;
+  --transition: 160ms ease;
+  /* Type scale, keyed to the 17px body. Every text size on the site maps
+     to one of these (or to a display clamp on headings/titles). */
+  --text-label: 12px;  /* the one tracked-uppercase micro-label style */
+  --text-meta: 14px;   /* captions, statuses, fine print */
+  --text-small: 15px;  /* authors, venues, link rows */
+  --text-lede: 19px;   /* ledes, case summaries, approach prose */
+}
+
+/* Dark mode: neutral charcoal surfaces; the accent carries the warmth */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #191819;
+  --tint: #232225;
+  --ink: #f2f0ed;
+  --body: #d9d6d2;
+  --muted: #a7a29d;
+  --accent: #e59b77;
+  --accent-ink: #191819;
+  --rule: #343236;
+  --rule-strong: #555259;
+  --control-border: #7c766f;
+  --st-published-bg: #283020;
+  --st-published-fg: #b6d09e;
+  --st-open-bg: #362721;
+  --st-open-fg: #eba173;
+  --st-analysis-bg: #332c1a;
+  --st-analysis-fg: #ddb75f;
+  --st-recruiting-bg: #2b2925;
+  --st-recruiting-fg: #b9b1a5;
+}
+
+/* ---------- 2. Reset and base ---------- */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Anchor targets clear the sticky header when jumped to */
+.case-study,
+.publication,
+.closing {
+  scroll-margin-top: 5.5rem;
+}
+
+body {
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.65;
+  background: var(--bg);
+  color: var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--ink);
+  line-height: 1.18;
+  font-weight: 600;
+}
+
+h1 {
+  font-family: var(--serif);
+  letter-spacing: -0.01em;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+main {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+p {
+  overflow-wrap: break-word;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* ---------- 3. Utilities ---------- */
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 50;
+  padding: 0.7rem 1rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* THE tracked-uppercase micro-label, now in mono. Every small label on the
+   site uses this same style; only the color varies (accent or muted). */
+.kicker {
+  font-family: var(--mono);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.kicker--muted {
+  color: var(--muted);
+}
+
+/* Section opener: mono-numbered overline + a real serif heading.
+   Scale does the separating; no full-width hairline. */
+.ruled {
+  margin-top: 5.5rem;
+}
+
+.section-overline {
+  font-family: var(--mono);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.9rem;
+}
+
+.section-overline .idx {
+  color: var(--accent);
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(26px, 3vw, 31px);
+  font-weight: 560;
+  letter-spacing: -0.01em;
+  margin-bottom: 1rem;
+}
+
+/* Status pills: tinted by project maturity; the label always carries the
+   meaning, color is reinforcement only */
+.status-pill {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 0.22rem 0.7rem;
+  white-space: nowrap;
+}
+
+.status-published {
+  background: var(--st-published-bg);
+  color: var(--st-published-fg);
+}
+
+.status-open-source {
+  background: var(--st-open-bg);
+  color: var(--st-open-fg);
+}
+
+.status-analysis {
+  background: var(--st-analysis-bg);
+  color: var(--st-analysis-fg);
+}
+
+.status-recruiting,
+.status-in-progress {
+  background: var(--st-recruiting-bg);
+  color: var(--st-recruiting-fg);
+}
+
+/* ---------- 4. Header and navigation ---------- */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule);
+}
+
+.header-inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  min-height: 4.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.brand:hover {
+  color: var(--accent);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+}
+
+.nav-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color var(--transition);
+}
+
+.nav-list a:hover {
+  color: var(--ink);
+}
+
+.nav-list a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom-color: var(--accent);
+}
+
+.menu-toggle {
+  display: none;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  background: none;
+  border: 1px solid var(--control-border);
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.theme-toggle {
+  inline-size: 44px;
+  block-size: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 1px solid var(--control-border);
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--ink);
+  transition: border-color var(--transition);
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+}
+
+/* CSS-drawn sun/moon dot; state is also exposed via aria-pressed + label */
+.theme-toggle-icon {
+  inline-size: 1rem;
+  block-size: 1rem;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  background: transparent;
+}
+
+:root[data-theme="dark"] .theme-toggle-icon {
+  background: currentColor;
+}
+
+/* Photographs glow against the dark background; take the edge off */
+:root[data-theme="dark"] .case-figure img,
+:root[data-theme="dark"] .feature-figure img,
+:root[data-theme="dark"] .hero-portrait {
+  filter: brightness(0.87);
+}
+
+/* ---------- 5. Buttons and links ---------- */
+
+/* Primary actions: slightly rounded rectangles, not pills */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 46px;
+  padding: 0.65rem 1.35rem;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.06);
+}
+
+.btn-secondary {
+  border-color: var(--control-border);
+  color: var(--ink);
+  background: transparent;
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+}
+
+.btn-large {
+  font-size: 1.05rem;
+  padding: 0.8rem 1.7rem;
+}
+
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.5rem;
+}
+
+/* Secondary actions as plain underlined links */
+.text-link {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.4rem;
+}
+
+.link-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* ---------- 6. Hero ---------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.8fr);
+  gap: 3.5rem;
+  align-items: center;
+  padding: 4.5rem 0 4rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.3rem, 4.6vw, 3.4rem);
+  font-weight: 560;
+  margin-bottom: 0.4rem;
+}
+
+/* Role line and PhD context sit together as one identity block */
+.hero-role {
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 0.3rem;
+}
+
+.hero-context {
+  color: var(--muted);
+  margin-bottom: 1.4rem;
+}
+
+.hero-lede {
+  font-size: var(--text-lede);
+  line-height: 1.6;
+  color: var(--ink);
+  max-width: 32em;
+  margin-bottom: 1.6rem;
+}
+
+/* The job-search note, surfaced in the hero as a quiet line */
+.hero-looking {
+  font-size: var(--text-small);
+  margin-bottom: 1.9rem;
+}
+
+.hero-looking a {
+  font-weight: 600;
+}
+
+.hero .cta-row {
+  margin-bottom: 1.4rem;
+}
+
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.4rem;
+  font-size: var(--text-small);
+}
+
+.profile-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Portrait: 4:5 crop on an offset tinted block, not a card */
+.hero-portrait-wrap {
+  position: relative;
+  justify-self: end;
+  width: min(100%, 22.5rem);
+}
+
+.hero-portrait-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 1.1rem -1.1rem -1.1rem 1.1rem;
+  background: var(--tint);
+  border: 1px solid var(--rule);
+  z-index: 0;
+}
+
+.hero-portrait {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  /* height:auto lets aspect-ratio override the img's height attribute */
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 22%;
+}
+
+/* ---------- 7. Research approach ---------- */
+
+.approach {
+  margin-top: 1.5rem;
+  max-width: 44rem;
+}
+
+/* Both paragraphs share one voice — no mid-section family switch */
+.approach p {
+  font-size: var(--text-lede);
+  line-height: 1.7;
+}
+
+.approach p + p {
+  margin-top: 1.2rem;
+}
+
+/* ---------- 8. Featured projects and supporting work ---------- */
+
+.feature {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 3rem;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+
+/* The NIST workplace feature gives the stat panel the narrower column */
+.feature--flip {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+}
+
+
+.feature-title {
+  font-family: var(--serif);
+  font-size: clamp(1.7rem, 3.2vw, 2.2rem);
+  font-weight: 560;
+  letter-spacing: -0.01em;
+  margin: 0.75rem 0 1rem;
+}
+
+.feature-title a,
+.support-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.feature-title a:hover,
+.support-title a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.feature-summary {
+  margin-bottom: 1rem;
+  max-width: 34em;
+}
+
+.feature-evidence {
+  font-weight: 600;
+  color: var(--ink);
+  border-left: 3px solid var(--accent);
+  padding-left: 0.85rem;
+  margin: 1.4rem 0 1.6rem;
+}
+
+.feature .cta-row {
+  margin-bottom: 0.9rem;
+}
+
+.feature-figure img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule-strong);
+  border-radius: 8px;
+}
+
+.feature-figure figcaption {
+  margin-top: 0.6rem;
+  font-size: var(--text-meta);
+  color: var(--muted);
+}
+
+/* Platform flow: four small step cards, drawn from the real study stages */
+.flow {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.flow li {
+  position: relative;
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 0.85rem 1rem;
+  font-size: var(--text-meta);
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.flow li strong {
+  display: block;
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 560;
+  color: var(--ink);
+  margin-bottom: 0.15rem;
+}
+
+.flow .flow-k {
+  position: absolute;
+  top: 0.9rem;
+  right: 1rem;
+  font-family: var(--mono);
+  font-size: var(--text-label);
+  color: var(--accent);
+}
+
+.flow--stack {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* Featured study: a serif pull line in a tinted panel —
+   one of the two sanctioned tinted treatments on the site */
+.feature-pull {
+  background: var(--tint);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  padding: 1.4rem 1.6rem;
+  margin: 1.4rem 0;
+}
+
+.feature-pull p {
+  font-family: var(--serif);
+  font-size: 21px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* Plain sans, not uppercase — the pull panel already carries the emphasis */
+.feature-pull .feature-stat {
+  font-family: var(--sans);
+  font-size: var(--text-meta);
+  font-weight: 600;
+  color: var(--muted);
+  margin-top: 0.85rem;
+}
+
+/* "More selected work": a tinted band — the homepage's one surface shift */
+.band {
+  background: var(--tint);
+  border-radius: 12px;
+  padding: 2.4rem 2.6rem 2.6rem;
+}
+
+.support-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 2.5rem;
+  margin-top: 1.4rem;
+}
+
+.support-item {
+  border-top: 1px solid var(--rule-strong);
+  padding-top: 1.1rem;
+}
+
+.support-title {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 560;
+  margin: 0 0 0.45rem;
+}
+
+.support-item .status-pill {
+  margin-top: 0.7rem;
+}
+
+/* ---------- 9. Closing section ---------- */
+
+.closing {
+  margin-bottom: 5rem;
+}
+
+#closing-text {
+  font-family: var(--serif);
+  font-size: clamp(21px, 2.2vw, 24px);
+  font-weight: 480;
+  line-height: 1.5;
+  color: var(--ink);
+  max-width: 34em;
+  margin: 0.25rem 0 1.5rem;
+}
+
+/* ---------- 10. Projects page ---------- */
+
+.page-intro {
+  padding: 4rem 0 0.5rem;
+  max-width: 46rem;
+}
+
+.page-intro h1 {
+  font-size: clamp(2.1rem, 4.4vw, 2.9rem);
+  font-weight: 560;
+  margin-bottom: 1rem;
+}
+
+.page-lede {
+  font-size: var(--text-lede);
+  color: var(--body);
+}
+
+/* In-page index: a numbered table of contents, not a tag row */
+.work-index {
+  margin-top: 2rem;
+  border-top: 1px solid var(--rule-strong);
+  padding-top: 0.4rem;
+}
+
+.work-index ol {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 3rem;
+}
+
+.work-index a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  min-height: 46px;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.work-index a:hover {
+  color: var(--accent);
+}
+
+.work-index .toc-num {
+  font-family: var(--serif);
+  font-size: 17px;
+  color: var(--accent);
+}
+
+.case-study {
+  border-top: 1px solid var(--rule-strong);
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+}
+
+.case-study:last-of-type {
+  margin-bottom: 5rem;
+}
+
+.case-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.1rem;
+  margin-bottom: 0.9rem;
+}
+
+.case-number {
+  font-family: var(--serif);
+  font-size: 27px;
+  font-weight: 560;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.case-title {
+  font-family: var(--serif);
+  font-size: clamp(1.65rem, 3vw, 2.1rem);
+  font-weight: 560;
+  letter-spacing: -0.01em;
+  margin-bottom: 1.6rem;
+  max-width: 24em;
+}
+
+.case-columns {
+  display: grid;
+  grid-template-columns: 14.5rem minmax(0, 1fr);
+  gap: 3rem;
+  align-items: start;
+}
+
+/* Left rail: compact facts on a rule, no box.
+   DOM order is main-then-rail (so keyboard focus follows the reading
+   order on mobile); explicit grid placement puts the rail visually
+   first on desktop. */
+.case-rail {
+  grid-column: 1;
+  grid-row: 1;
+  position: sticky;
+  top: 5.5rem;
+  display: grid;
+  gap: 1.1rem;
+  font-size: var(--text-meta);
+  border-top: 2px solid var(--accent);
+  padding-top: 1rem;
+}
+
+.case-rail dt {
+  font-family: var(--mono);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.2rem;
+}
+
+.case-rail dd {
+  color: var(--body);
+}
+
+.case-rail dd a {
+  display: inline-block;
+  padding: 0.35rem 0;
+}
+
+.case-main {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.case-main .case-summary {
+  font-size: var(--text-lede);
+  color: var(--ink);
+  margin-bottom: 1.9rem;
+  max-width: 38em;
+}
+
+.case-section {
+  margin-bottom: 1.9rem;
+  max-width: 40em;
+}
+
+/* "My part": a labeled inset for Monica's contribution */
+.case-role {
+  display: flex;
+  gap: 1.1rem;
+  align-items: baseline;
+  background: var(--tint);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  padding: 1rem 1.3rem;
+  margin-bottom: 1.9rem;
+  max-width: 42em;
+}
+
+.case-role-label {
+  font-family: var(--mono);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.case-role p {
+  font-size: var(--text-small);
+  color: var(--ink);
+}
+
+/* Interface figure inside a case study */
+.case-figure {
+  margin: 0 0 1.9rem;
+}
+
+.case-figure img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule-strong);
+  border-radius: 8px;
+}
+
+.case-figure figcaption {
+  margin-top: 0.6rem;
+  font-size: var(--text-meta);
+  color: var(--muted);
+}
+
+.case-section h3,
+.case-findings h3 {
+  font-family: var(--mono);
+  font-size: var(--text-label);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.55rem;
+}
+
+.case-section ul,
+.case-findings ul {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.case-section li,
+.case-findings li {
+  position: relative;
+  padding-left: 1.15rem;
+}
+
+.case-section li::before,
+.case-findings li::before {
+  content: "–" / "";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+/* Findings: the projects page's one tinted panel */
+.case-findings {
+  background: var(--tint);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  padding: 1.35rem 1.6rem 1.5rem;
+  margin-bottom: 1.9rem;
+  max-width: 42em;
+}
+
+.case-links {
+  margin-top: 0.5rem;
+}
+
+/* ---------- 11. Publications page ---------- */
+
+.publications-list {
+  margin: 2.5rem 0 5rem;
+}
+
+.pub-year-group {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: 1.5rem;
+  border-top: 1px solid var(--rule-strong);
+  padding-top: 1.6rem;
+  margin-top: 1.6rem;
+}
+
+.pub-year-group:first-child {
+  margin-top: 0;
+}
+
+.pub-year {
+  font-family: var(--serif);
+  font-size: clamp(21px, 3vw, 24px);
+  color: var(--ink);
+  line-height: 1;
+}
+
+.pub-entries {
+  display: grid;
+  gap: 1.9rem;
+}
+
+.publication + .publication {
+  border-top: 1px solid var(--rule);
+  padding-top: 1.9rem;
+}
+
+.pub-title {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 560;
+  letter-spacing: -0.005em;
+  line-height: 1.3;
+  margin-bottom: 0.5rem;
+  max-width: 36em;
+}
+
+.pub-authors {
+  font-size: var(--text-small);
+  color: var(--muted);
+  margin-bottom: 0.3rem;
+}
+
+.pub-authors .author-highlight {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.pub-venue {
+  font-size: var(--text-small);
+  color: var(--muted);
+  font-style: italic;
+  margin-bottom: 0.7rem;
+}
+
+.pub-venue .pub-status {
+  font-style: normal;
+  font-weight: 600;
+}
+
+.pub-summary {
+  max-width: 40em;
+  margin-bottom: 0.7rem;
+}
+
+.pub-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.3rem;
+  font-size: var(--text-small);
+}
+
+.pub-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* ---------- 12. CV page ---------- */
+
+.cv-block {
+  max-width: 46rem;
+  margin: 2.5rem 0 5rem;
+}
+
+.cv-block .cta-row {
+  margin-bottom: 2rem;
+}
+
+.cv-divider {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 2rem 0;
+}
+
+.cv-summary {
+  max-width: 40em;
+  margin-bottom: 1.5rem;
+}
+
+/* ---------- 13. Footer ---------- */
+
+.site-footer {
+  border-top: 1px solid var(--rule-strong);
+  margin-top: 2rem;
+}
+
+.footer-inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 3rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+}
+
+.footer-name {
+  font-family: var(--serif);
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 0.2rem;
+}
+
+.footer-note {
+  color: var(--muted);
+  font-size: var(--text-small);
+  max-width: 30em;
+}
+
+.footer-meta {
+  color: var(--muted);
+  font-size: var(--text-meta);
+  margin-top: 0.5rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.3rem;
+  font-size: var(--text-small);
+  align-content: start;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* ---------- 14. Load-error callout ---------- */
+
+.load-error {
+  max-width: var(--container);
+  margin: 1rem auto;
+  padding: 1rem 1.5rem;
+  border: 1px solid var(--rule-strong);
+  border-left: 4px solid var(--accent);
+  border-radius: 4px;
+  background: var(--tint);
+  color: var(--body);
+}
+
+/* ---------- 15. Responsive ---------- */
+
+@media (max-width: 900px) {
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .header-inner {
+    flex-wrap: wrap;
+  }
+
+  .site-nav {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0.5rem 0 1rem;
+  }
+
+  .site-nav.is-open {
+    display: flex;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .nav-list a {
+    min-height: 48px;
+    border-bottom: none;
+    border-left: 3px solid transparent;
+    padding-left: 0.75rem;
+  }
+
+  .nav-list a[aria-current="page"] {
+    border-left-color: var(--accent);
+  }
+
+  .site-nav .theme-toggle {
+    margin: 0.75rem 0 0 0.75rem;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+    padding-top: 2.5rem;
+  }
+
+  .hero-portrait-wrap {
+    justify-self: start;
+    width: min(70%, 17rem);
+    order: -1;
+  }
+
+  .feature {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .case-columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .feature--flip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* On mobile the prose reads first (DOM order); the rail becomes a
+     compact two-column facts block after it */
+  .case-main {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .case-rail {
+    grid-column: 1;
+    grid-row: auto;
+    position: static;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 2rem;
+    border-top: 1px solid var(--rule);
+    padding-top: 1.4rem;
+    padding-bottom: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .support-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .band {
+    padding: 1.6rem 1.4rem 1.8rem;
+  }
+
+  .work-index ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pub-year-group {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+
+  .ruled {
+    margin-top: 3.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: 16px;
+  }
+
+  .flow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-role {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .case-rail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-portrait-wrap {
+    width: min(75%, 15rem);
+  }
+}
+
+/* ---------- 16. Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
