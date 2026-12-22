@@ -5,10 +5,8 @@ build step, no npm dependencies: plain HTML, CSS, vanilla JavaScript modules,
 and JSON content files loaded with `fetch()`.
 
 The production pages at the repository root use the **Human-Centered Warm
-Minimalism** design (Option C of three explored directions). The other two
-directions remain as working previews under `design-options/`. See
-[DESIGN-OPTIONS.md](DESIGN-OPTIONS.md) for the full comparison and for how a
-different option could be promoted later.
+Minimalism** design. Two earlier directions were explored and removed; they
+remain in git history.
 
 ## Production pages
 
@@ -36,19 +34,9 @@ different option could be promoted later.
   `publications.html` (run after editing publications content; no build
   step otherwise)
 
-## Design previews
-
-- `design-options/index.html` — comparison hub for all three directions
-- `design-options/editorial/` — Option A: Editorial Research Portfolio
-- `design-options/technical/` — Option B: Technical Research Systems
-- `design-options/warm/` — Option C (the design now in production)
-- `design-options/shared/` — data loading and theme behavior used by the
-  previews
-
 ## Content model
 
-All factual content lives in `content/` and is shared by the production site
-and every preview, so a single edit updates everything:
+All factual content lives in `content/`:
 
 - `content/site.json` — site name, footer text, navigation labels, CV PDF
   path, "last updated" date
@@ -75,7 +63,6 @@ python3 -m http.server 8000
 Then open:
 
 - Production site: [http://localhost:8000](http://localhost:8000)
-- Design previews: [http://localhost:8000/design-options/](http://localhost:8000/design-options/)
 
 ## Common edits
 
