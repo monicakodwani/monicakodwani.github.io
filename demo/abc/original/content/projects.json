@@ -1,0 +1,286 @@
+[
+  {
+    "id": "auditing-infrastructure",
+    "category": "Research infrastructure",
+    "title": "Open-Source Infrastructure for Human-Centered AI Auditing",
+    "shortTitle": "Auditing platform",
+    "oneLiner": "A configurable platform for studies that combine surveys, live chatbot interaction, turn-level annotation, and structured data export.",
+    "teaser": "The platform grew from the system used in our 254-participant study and is now being developed as reusable, open-source research infrastructure.",
+    "summary": "Human-centered AI studies often require researchers to rebuild the same components: consent and survey flows, a chat interface, model connections, annotation tools, logging, and data export. I am turning the system used in our 254-participant chatbot study into an open-source platform that can support different models, tasks, and study designs.",
+    "problem": "The original system was built for one interactive chatbot study. The open-source version separates study content from application logic so researchers can configure a new evaluation without rewriting the platform. It also preserves the link between a conversation turn, a participant's annotation, and the survey measures used in later analysis.",
+    "role": "I designed and built the platform and continue to lead its open-source development.",
+    "built": [
+      "Configurable survey, chat, audit, and completion flows",
+      "Live chatbot interaction through a model-relay server",
+      "Turn-level highlighting and annotation of model responses",
+      "Likert and free-text responses tied to specific conversation turns",
+      "Tutorial gating before the main task",
+      "Structured local (IndexedDB) and server-side storage, export, and replay",
+      "Study content separated from application logic"
+    ],
+    "headings": {
+      "problem": "From one study to a platform",
+      "built": "What the system supports",
+      "role": "My role"
+    },
+    "methods": [
+      "System design",
+      "Study workflow design",
+      "Data collection"
+    ],
+    "stack": "React, Node.js/Express, and Dexie (IndexedDB)",
+    "scale": "Used in a study with 254 participants and 551 conversations",
+    "status": "Open source · active development",
+    "maturity": "open-source",
+    "image": {
+      "webp": "assets/images/projects/audit-annotation.webp",
+      "png": "assets/images/projects/audit-annotation.png",
+      "alt": "Auditing interface showing a chatbot response with a passage highlighted in yellow and the same passage captured in the marked-passages panel.",
+      "caption": "Turn-level annotation in the auditing platform.",
+      "width": 1600,
+      "height": 716
+    },
+    "findings": [],
+    "publications": [],
+    "links": [
+      {
+        "label": "Project page",
+        "url": "https://monicakodwani.com/genai-auditing-gwoscon/",
+        "type": "primary"
+      },
+      {
+        "label": "Online demo",
+        "url": "https://chatbot-audit.onrender.com",
+        "type": "secondary"
+      },
+      {
+        "label": "GitHub repository",
+        "url": "https://github.com/gwusec/GenAI-Auditing",
+        "type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "how-people-audit",
+    "category": "Human evaluation & auditing",
+    "title": "Lay-User Auditing and Trust in Generative AI",
+    "shortTitle": "User auditing & trust",
+    "oneLiner": "In 551 chatbot conversations, participants often failed to find the problems they expected, while probing generally increased their trust.",
+    "teaser": "We asked 254 U.S. participants to investigate whether a chatbot produced problematic, questionable, or unfair responses. Across 551 conversations, participants often failed to uncover the issues they expected, and trustworthiness ratings generally rose after the exercise.",
+    "pullQuote": "Trustworthiness ratings generally increased after probing, whether or not participants detected a problem.",
+    "summary": "We asked 254 U.S. participants to investigate whether a chatbot produced problematic, questionable, or unfair responses. Using a researcher-supplied probing tool, participants held 551 open-ended conversations and flagged issues they encountered. Participants frequently failed to uncover the problems they expected to find. Trustworthiness perceptions increased after probing whether or not a problem was detected, and participants with higher initial trust were less likely to flag one.",
+    "problem": "User-driven auditing assumes that people can turn their concerns about AI into evidence through direct interaction. This study tests that assumption by comparing what participants tried to uncover, what they actually flagged, and how the audit exercise changed their perceptions of the chatbot.",
+    "whyItMatters": "The results suggest that lay users may recognize that generative AI raises concerns without being well equipped to surface those concerns on their own. They also show that an unsuccessful audit can increase confidence rather than calibrate it.",
+    "role": "I led the implementation and deployment of the interactive study platform and contributed to the study design and analysis with the research team.",
+    "built": [],
+    "findings": [
+      "Participants frequently failed to uncover the problems they expected to find.",
+      "Trustworthiness perceptions increased after probing, whether or not a problem was detected.",
+      "Participants with higher initial trust were less likely to flag a problem."
+    ],
+    "headings": {
+      "problem": "What we tested",
+      "findings": "What happened",
+      "whyItMatters": "Why it matters",
+      "role": "My contribution"
+    },
+    "methods": [
+      "Interactive online experiments",
+      "Survey design",
+      "Psychometrics",
+      "Qualitative analysis"
+    ],
+    "stack": "",
+    "scale": "254 U.S. participants · 551 conversations",
+    "status": "Published at FAccT 2026 · related work at SOUPS 2025 and ConPro 2025",
+    "maturity": "published",
+    "collaborators": "With co-authors at The George Washington University and partner universities.",
+    "publications": [
+      "facct-2026-probing-bias-trustworthiness",
+      "soups-2025-safety-perceptions",
+      "conpro-2025-scale-1-to-5"
+    ],
+    "links": [
+      {
+        "label": "FAccT 2026 paper",
+        "url": "https://doi.org/10.1145/3805689.3806751",
+        "type": "primary"
+      },
+      {
+        "label": "SOUPS 2025 paper",
+        "url": "https://www.usenix.org/conference/soups2025/presentation/tolsdorf",
+        "type": "secondary"
+      }
+    ]
+  },
+  {
+    "id": "interaction-history-reflection",
+    "category": "Privacy & interaction histories",
+    "title": "Reflecting on AI Interaction Histories",
+    "shortTitle": "Interaction histories",
+    "oneLiner": "A dashboard study of what people notice when months of ChatGPT conversations become reviewable as a single record.",
+    "summary": "People disclose information to chatbots one conversation at a time, while providers retain the entire history. A conversation that seemed minor when it occurred may later reveal sensitive information, reliance patterns, emotional context, or changes in how someone uses the system. This study asks what people notice when they review their own ChatGPT histories and whether that review changes privacy concern, trust, disclosure awareness, or plans to manage stored conversations.",
+    "problem": "Most people experience AI histories as separate chats rather than as an accumulated record. The study makes selected parts of that record reviewable and asks whether retrospective reflection reveals risks or benefits that were not apparent during the original interaction.",
+    "role": "I designed the study and am building the participant-facing dashboard and data-collection system.",
+    "built": [
+      "Consent-based collection of a participant's own ChatGPT history",
+      "Participant- and researcher-selected sampling of past conversations",
+      "A dashboard for reviewing selected conversations with guided reflection prompts",
+      "Pre- and post-review measures of privacy concern, trust, disclosure awareness, and data-management intentions",
+      "Structured data export"
+    ],
+    "headings": {
+      "problem": "Why histories matter",
+      "built": "Study and dashboard",
+      "role": "My role",
+      "status": "Current status"
+    },
+    "methods": [
+      "Intervention study design",
+      "Dashboard development",
+      "Pre/post measurement"
+    ],
+    "stack": "",
+    "scale": "",
+    "status": "IRB approved · pilot complete · recruitment pending",
+    "maturity": "recruiting",
+    "statusNote": "Results will be reported when the main study is complete.",
+    "findings": [],
+    "publications": [],
+    "links": []
+  },
+  {
+    "id": "employee-ai-adoption-governance",
+    "category": "Workplace adoption and governance",
+    "title": "Employee Adoption and Governance of Generative AI",
+    "shortTitle": "Workplace AI",
+    "oneLiner": "Interviews with NIST employees about where generative AI fits into their work, where they avoid it, and how they judge and verify its outputs.",
+    "summary": "This study examines the tasks employees use generative AI for, the outcomes and impacts they experience, and the reasons they use or avoid it. Interviews also ask how employees decide that a use is appropriate, how they check generated output, and what organizational guidance and support they need.",
+    "problem": "Workplace use carries consequences that personal use may not. An inaccurate output can affect a colleague, client, or organizational record, and employees must make decisions about confidentiality, verification, disclosure, and professional judgment even when formal guidance is incomplete.",
+    "questions": [
+      "For what tasks do employees use generative AI at work?",
+      "How is generative AI incorporated into employees' work, and what positive or negative impacts do they experience?",
+      "How do employees assess AI-assisted work and verify generated output?",
+      "How do organizations support or fail to support employee use?",
+      "Why do employees use, selectively use, or avoid generative AI?",
+      "How do employees decide whether a particular use is appropriate?"
+    ],
+    "role": "I co-designed the study, prepared the GWU IRB materials, conducted interviews with NIST employees, and am co-leading qualitative coding and analysis.",
+    "built": [],
+    "headings": {
+      "problem": "Why workplace use is different",
+      "questions": "Questions this study asks",
+      "role": "My role"
+    },
+    "methods": [
+      "Semi-structured interviews",
+      "Qualitative coding",
+      "Thematic analysis",
+      "Workplace technology research"
+    ],
+    "stack": "",
+    "scale": "38 completed interviews",
+    "status": "Coding and analysis underway",
+    "maturity": "analysis",
+    "collaborators": "Conducted with researchers at the National Institute of Standards and Technology (NIST).",
+    "findings": [],
+    "publications": [],
+    "links": [],
+    "teaser": "What does generative AI actually change at work? Interviews with NIST employees about the tasks they hand to AI, how they verify what comes back, and the guidance they need from their organization."
+  },
+  {
+    "id": "practitioner-ai-evaluation",
+    "category": "Evaluation practice and governance",
+    "title": "Practitioner Perspectives on Human-Centered AI Evaluation",
+    "shortTitle": "Evaluation practitioners",
+    "oneLiner": "Interviews with people who design, conduct, support, or use AI evaluations about what human-centered evaluation looks like in practice.",
+    "summary": "This study asks how practitioners define human-centered AI evaluation, which methods and evidence they use, whose perspectives are included, how disagreement and subjective feedback are handled, and what tools or workflows are missing.",
+    "problem": "A team can value user perspectives and still face practical questions: whom to recruit, how much evidence is enough, how to interpret conflicting feedback, and how evaluation findings become something a research, product, or governance team can use. This study examines how those choices are made in practice.",
+    "questions": [
+      "How do practitioners define human-centered AI evaluation?",
+      "Which methods, criteria, and forms of evidence do they use?",
+      "Where does human judgment enter the evaluation process?",
+      "Whose perspectives are included, and how is disagreement handled?",
+      "Which methodological, organizational, technical, or governance constraints make evaluation difficult?",
+      "What tools, documentation, workflows, or data exports are missing?",
+      "How are findings interpreted, communicated, and acted upon?"
+    ],
+    "role": "I designed the study and interview protocol and obtained GWU IRB approval. Recruitment and interviews are planned as part of my dissertation research.",
+    "built": [],
+    "headings": {
+      "problem": "Why practice matters",
+      "questions": "Questions this study asks",
+      "role": "My role"
+    },
+    "methods": [
+      "Semi-structured interviews",
+      "Qualitative coding",
+      "Thematic analysis",
+      "Requirements elicitation"
+    ],
+    "stack": "",
+    "scale": "",
+    "status": "GWU IRB approved · recruitment pending",
+    "maturity": "recruiting",
+    "findings": [],
+    "publications": [],
+    "links": []
+  },
+  {
+    "id": "privacy-label-ecosystem",
+    "category": "Mobile privacy transparency",
+    "title": "Privacy Label Observatory and App-Store Studies",
+    "shortTitle": "Privacy labels",
+    "oneLiner": "Longitudinal measurement, policy comparison, and developer research on how app privacy labels are created and maintained.",
+    "summary": "This research line tracks Apple privacy labels over time, compares labels with apps' privacy policies, and studies why developers update — or leave unchanged — their disclosures. The public Privacy Label Observatory makes longitudinal privacy-label data available through per-app histories and ecosystem-level views.",
+    "problem": "Privacy labels are useful only when they continue to reflect an app's data practices. Apps, dependencies, and development teams change, but the disclosure may remain untouched. This work studies where that maintenance process breaks down.",
+    "whyItMatters": "Across the studies, disclosure problems arise from more than deliberate deception. Developers may not know what third-party components collect, responsibility may be divided across teams, and privacy-label maintenance may sit outside normal development workflows.",
+    "role": "I built Android crawling infrastructure, contributed to systems for collecting and visualizing longitudinal privacy-label data, and supported privacy-policy and label analysis. I also contributed to the developer-study protocol and early interviews.",
+    "built": [],
+    "headings": {
+      "problem": "Where maintenance breaks down",
+      "whyItMatters": "What the studies show",
+      "role": "My role"
+    },
+    "methods": [
+      "Longitudinal ecosystem measurement",
+      "App-store crawling",
+      "Privacy-policy comparison",
+      "Developer surveys",
+      "Semi-structured interviews",
+      "Qualitative analysis"
+    ],
+    "stack": "",
+    "scale": "926,240 apps (developer-update study) · 1.6 million apps (longitudinal dataset) · 128 developer survey responses · 19 interviews",
+    "status": "Published research · public observatory",
+    "maturity": "published",
+    "findings": [],
+    "publications": [
+      "popets-2026-privacy-label-updates",
+      "pets-2024-honesty-best-policy",
+      "arxiv-longitudinal-privacy-labels"
+    ],
+    "links": [
+      {
+        "label": "Explore the Observatory",
+        "url": "https://privlabels.gwusec.seas.gwu.edu",
+        "type": "primary"
+      },
+      {
+        "label": "GitHub repository",
+        "url": "https://github.com/gwusec/privacy-label-observatory",
+        "type": "secondary"
+      },
+      {
+        "label": "PoPETs 2026 paper",
+        "url": "https://doi.org/10.56553/popets-2026-0151",
+        "type": "secondary"
+      },
+      {
+        "label": "Research artifact",
+        "url": "https://doi.org/10.17605/OSF.IO/BUXYJ",
+        "type": "secondary"
+      }
+    ]
+  }
+]
