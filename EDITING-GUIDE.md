@@ -1,8 +1,7 @@
 # Editing Guide
 
 This site is intentionally small and edited mostly through JSON files in
-`content/`. Those files feed the production pages at the repository root and
-the design previews under `design-options/`, so one edit updates everything.
+`content/`. Those files feed the production pages at the repository root.
 
 ## Preview locally
 
@@ -12,9 +11,8 @@ From the repository root:
 python3 -m http.server 8000
 ```
 
-Open [http://localhost:8000](http://localhost:8000) for the production site
-and [http://localhost:8000/design-options/](http://localhost:8000/design-options/)
-for the design previews. Edit, save, refresh. (If a change to a JSON file
+Open [http://localhost:8000](http://localhost:8000) for the production site.
+Edit, save, refresh. (If a change to a JSON file
 doesn't appear, do a hard refresh — the browser sometimes caches the JSON
 for a few minutes.)
 
@@ -119,9 +117,7 @@ Production: the palette lives in CSS variables at the top of
 `assets/css/site.css` — `:root` for light, `:root[data-theme="dark"]` for
 dark. Display type is Fraunces, self-hosted in `assets/fonts/fraunces/`
 (SIL OFL license, included); body text and labels use system sans and mono
-stacks. Each design preview keeps its own palette at the top of its CSS file
-(`design-options/editorial/editorial.css`,
-`design-options/technical/technical.css`, `design-options/warm/warm.css`).
+stacks.
 
 ## Page structure (when text lives in HTML)
 
@@ -130,10 +126,3 @@ as "Research approach", "Featured project", and "More selected work" are in
 `index.html`; the 404 page text is in `404.html`. The renderers that fill in
 JSON-driven parts are in `assets/js/site.js`.
 
-## The design previews
-
-The three previews share rendering infrastructure in
-`design-options/shared/` (`data.js`, `theme.js`, `theme-init.js`). Layout
-and styling live in each option's own directory. See
-[DESIGN-OPTIONS.md](DESIGN-OPTIONS.md) for what each option is trying to do
-and how the warm option was promoted to production.

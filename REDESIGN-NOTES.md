@@ -118,9 +118,8 @@ desktop, portrait-first and modest on mobile.
 - `content/site.json`: removed unused `roleLine` and `navigation` (nav is
   static HTML since the warm promotion); tagline/description updated to the
   current framing.
-- `content/portfolio.json`: `researchProfile` is kept ONLY because the
-  archived design previews under `design-options/` still render it; the
-  production site no longer uses it.
+- `content/portfolio.json`: the production site no longer uses `researchProfile`.
+  It was kept for the archived design previews, which have since been removed.
 
 ## Wording that still needs Monica's confirmation
 - "I led the interactive study — 254 participants, 551 conversations — and

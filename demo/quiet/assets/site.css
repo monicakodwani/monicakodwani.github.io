@@ -59,6 +59,19 @@ h1.t{font-family:var(--fh);font-size:calc(var(--name)*.86);line-height:1.18;marg
 .open:has(>.head>.photo)>.intro{display:block}
 @media(max-width:620px){.q .photo{width:min(var(--ph),34vw);margin-bottom:10px}.ph-right .photo{margin-left:18px}.ph-left .photo{margin-right:18px}}
 
+/* the same photograph with contact icons under it: the box takes its place */
+.pic{width:var(--ph);max-width:100%}.ph-right .pic{float:right;margin:.32em 0 8px var(--gap)}.ph-left .pic{float:left;margin:.32em var(--gap) 8px 0}
+.q .pic .photo{float:none!important;margin:0!important;width:100%!important}
+.icons{display:flex;flex-wrap:wrap;justify-content:space-between;margin-top:7px}.icons a{display:grid;place-items:center;width:26px;height:26px;text-decoration:none}.icons a:hover{color:#151515}
+.icons a:first-child:last-child{margin:auto}
+.q .mid .pic{float:none;margin:10px auto 12px}.q.n-left .mid .pic{margin-left:0}
+.f-columns .side .pic{float:none;margin:0 0 14px}
+.open:has(>.head>.pic)>.intro{display:block}
+@media(max-width:860px){.f-columns .side .pic{float:right;margin:0 0 8px 20px}}
+@media(max-width:620px){.q .pic{width:max(108px,min(var(--ph),34vw))}.ph-right .pic{margin-left:18px}.ph-left .pic{margin-right:18px}}
+.q .role{font-style:italic;margin:0 0 .35em;text-wrap:balance}
+.sum{font-size:.95em;margin:.25em 0 0!important}.pg-publications .pl li,.pg-publications .stack>div{margin-bottom:1.15em}
+
 /* publications: shared parts, then the eight switchable styles */
 .pl{list-style:none;padding:0}.pl li{margin:0 0 .6em;padding-left:1.4em;text-indent:-1.4em}.pl li:last-child{margin-bottom:0}
 .bib .e{display:grid;grid-template-columns:7.2em minmax(0,1fr);column-gap:1em;margin:0 0 .8em}.bib.y .e{grid-template-columns:3.4em minmax(0,1fr)}
@@ -101,7 +114,7 @@ details{margin-top:.1em}summary{cursor:pointer;color:var(--a);width:fit-content;
 @media(max-width:860px){.f-columns .side .id{display:flow-root}.f-columns .side .photo{float:right;margin:0 0 8px 20px}}
 
 /* interior headings keep clear of the navigation */
-.head.small{margin-bottom:0}.pg-research .inner,.pg-publications .inner,.pg-project .inner{margin-top:30px}
+.head.small{margin-bottom:0}.pg-research .inner,.pg-publications .inner,.pg-project .inner,.pg-cv .inner{margin-top:30px}
 .f-columns .inner{margin-top:0!important}
 figure img{display:block;width:100%;height:auto;border:1px solid #ccc}figcaption{font-size:.9em;font-style:italic;margin-top:.4em}
 .inner figure{margin-top:1.2em}
