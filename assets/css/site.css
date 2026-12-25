@@ -12,7 +12,12 @@ body{margin:0;background:#fff;color:#151515;overflow-wrap:break-word}
 .page a:focus-visible{outline:2px solid #151515;outline-offset:2px}
 .page header{position:sticky;top:24px;display:flex;flex-direction:column}
 .photo{display:block;width:186px;height:226px;object-fit:cover;object-position:50% 25%;order:-1}
-.page .name{font-size:1.42em;font-weight:700;line-height:1.15;margin:14px 0 .6em}
+.page .name{font-size:1.28em;white-space:nowrap;font-weight:700;line-height:1.15;margin:14px 0 .6em}
+.home{grid-template-rows:auto 1fr}
+.page h1.name{grid-column:2;font-size:2.5em;line-height:1.05;margin:-.14em 0 .6em}
+.home header{grid-column:1;grid-row:1/3}
+.home .photo{margin-bottom:16px}
+.home main{grid-column:2}
 .page .name a{color:inherit;text-decoration:none}
 .page .name a:hover{text-decoration:underline}
 .page nav{font-size:.95em}
@@ -37,7 +42,7 @@ body{margin:0;background:#fff;color:#151515;overflow-wrap:break-word}
 @media (max-width:760px){
  .page{display:block;max-width:628px;padding:36px 20px 48px}
  .page header{position:static;display:block;text-align:center}
- .page .name{font-size:1.9em;margin:0}
+ .page .name,.page h1.name{font-size:1.9em;margin:0;text-align:center}
  .photo{width:138px;height:138px;margin:14px auto 16px}
  .page:not(.home) .photo{display:none}
  .page:not(.home) .name{font-size:1.5em;margin-bottom:.5em}

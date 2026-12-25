@@ -19,10 +19,8 @@ function home(){
  const pubs=`<ul class="pubs">${pick.map(id=>{const p=ALL_PUBS.find(p=>p.id===id);return `<li>${a(p.links[0].url,p.title)}<span>${bold(p.authors)}. <i>${short[id]}</i>.</span></li>`}).join('')}</ul>`;
  return `<div class="intro">${P(
  `Hi, I'm Monica. I'm a usable security and privacy researcher and a PhD candidate in Computer Science at ${a('https://www.gwu.edu/','George Washington University')}, where I work with ${a('https://adamaviv.com/','Adam J. Aviv')} in the ${a('https://gwusec.seas.gwu.edu/','Usable Security and Privacy Lab')}.`,
- "I'm looking for full-time research and research engineering roles, in academia or industry.",
- "I study what people expect from the technology they use, and how much of their own security and privacy we can reasonably leave up to them.",
- "Lately I've been looking at generative AI: what people tell it, and how they decide when to trust what comes back.",
- "I'm also a research engineer, and I build much of the software my studies run on.")}</div>`
+ "I study what people expect from the technology they use, and how much of their own security and privacy we can reasonably leave up to them. Lately I've been looking at generative AI: what people tell it, and how they decide when to trust what comes back. I'm also a research engineer, and I build much of the software my studies run on.",
+ "I'm looking for full-time research and research engineering roles, in academia or industry.")}</div>`
  +S('Research',P("Right now I'm studying how people look back on their own ChatGPT histories, and how employees at NIST use generative AI at work. I've also studied how people test chatbots for problems, and how well app privacy labels hold up."))
  +S('Selected publications',pubs+P(`You can read more about my ${a('projects.html','research')} or browse my ${a('publications.html','publications')}.`))
  +S('Software',P(`I built a ${a(PLATFORM,'platform for auditing generative AI systems')}. People chat with a model, highlight anything that looks wrong and explain why. It grew out of our 254-person study, and it's open source so other researchers can set up their own.`,`With others in my lab, I also built the ${a(OBS,'Privacy Label Observatory')}, which tracks how app privacy labels change over time.`),'software')
@@ -54,5 +52,5 @@ const BODY={home,research,publications,cv};
 export function render(page){
  const it=l=>l.map(([t,u])=>`<span><i>[&nbsp;</i>${u===FILES[page]?`<b aria-current="page">${t}</b>`:a(u,t)}<i>&nbsp;]</i></span>`).join(' ');
  const name=page==='home'?'<h1 class="name">Monica Kodwani</h1>':`<p class="name">${a('index.html','Monica Kodwani')}</p>`;
- return `<div class="page ${page}"><header>${name}<img class="photo" src="assets/images/profile/portrait.jpg" width="640" height="640" alt="Monica Kodwani"><nav aria-label="Main"><div>${it(NAV)}</div><div>${it(PROFILES)}</div></nav></header><main id="main">${page==='home'?'':`<h1>${PAGES[page]}</h1>`}${BODY[page]()}<footer>Last updated December 2026</footer></main></div>`.replace(/'/g,'’');
+ return `<div class="page ${page}">${page==='home'?name:''}<header>${page==='home'?'':name}<img class="photo" src="assets/images/profile/portrait.jpg" width="640" height="640" alt="Monica Kodwani"><nav aria-label="Main"><div>${it(NAV)}</div><div>${it(PROFILES)}</div></nav></header><main id="main">${page==='home'?'':`<h1>${PAGES[page]}</h1>`}${BODY[page]()}<footer>Last updated December 2026</footer></main></div>`.replace(/'/g,'’');
 }
