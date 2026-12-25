@@ -111,6 +111,24 @@
     ]
   },
   {
+    "id": "ccs-2023-poster-privacy-label-adoption",
+    "title": "Poster: Longitudinal Measurement of the Adoption Dynamics in Apple's Privacy Label Ecosystem",
+    "authors": "David G. Balash, Mir Masood Ali, Monica Kodwani, Xiaoyuan Wu, Chris Kanich, Adam J. Aviv",
+    "venue": "ACM CCS",
+    "venueFull": "ACM Conference on Computer and Communications Security (poster)",
+    "issuePages": "3600–3602",
+    "year": "2023",
+    "status": "",
+    "topics": ["Privacy transparency"],
+    "summary": "",
+    "links": [
+      {
+        "label": "Poster",
+        "url": "https://doi.org/10.1145/3576915.3624383"
+      }
+    ]
+  },
+  {
     "id": "arxiv-longitudinal-privacy-labels",
     "title": "Longitudinal Analysis of Privacy Labels in the Apple App Store",
     "authors": "David G. Balash, Mir Masood Ali, Monica Kodwani, Xiaoyuan Wu, Chris Kanich, Adam J. Aviv",
