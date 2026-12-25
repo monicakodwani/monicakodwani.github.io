@@ -40,6 +40,7 @@
   },
   {
     "id": "nist-2026-aria-evaluation-manual",
+    "shown": "NIST AI 200-3",
     "title": "ARIA Evaluation Planning Manual: Elements of ARIA-Style AI Evaluations",
     "authors": "Theodore Jensen, Mark Przybocki, Monica Kodwani, Kristen Greene, Patrick Hall, Razvan Amironesei, Craig Greenberg",
     "venue": "NIST AI 200-3",
@@ -78,6 +79,7 @@
   },
   {
     "id": "conpro-2025-scale-1-to-5",
+    "shown": "IEEE Security & Privacy Workshops, Workshop on Technology and Consumer Protection",
     "title": "On a Scale of 1 to 5, How Reliable Are AI User Studies? A Call for Developing Validated, Meaningful Scales and Metrics about User Perceptions of AI Systems",
     "authors": "Jan Tolsdorf, Alan F. Luo, Monica Kodwani, Junho Eum, Mahmood Sharif, Michelle L. Mazurek, Adam J. Aviv",
     "venue": "IEEE SPW ConPro",
@@ -130,6 +132,7 @@
   },
   {
     "id": "arxiv-longitudinal-privacy-labels",
+    "shown": "arXiv preprint",
     "title": "Longitudinal Analysis of Privacy Labels in the Apple App Store",
     "authors": "David G. Balash, Mir Masood Ali, Monica Kodwani, Xiaoyuan Wu, Chris Kanich, Adam J. Aviv",
     "venue": "arXiv",
