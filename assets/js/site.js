@@ -1,7 +1,7 @@
 /*
  * Production site renderers.
  * Fills the static page skeletons with content from content/*.json
- * (loaded via ./data.js?v=202612250219). One render function per page, keyed off
+ * (loaded via ./data.js?v=202612250222). One render function per page, keyed off
  * document.body.dataset.page.
  */
 import {
@@ -10,8 +10,8 @@ import {
   clearChildren,
   highlightAuthor,
   showLoadError
-} from "./data.js?v=202612250219";
-import { initThemeToggle, initMobileNav } from "./theme.js?v=202612250219";
+} from "./data.js?v=202612250222";
+import { initThemeToggle, initMobileNav } from "./theme.js?v=202612250222";
 
 /* ---------- small helpers ---------- */
 
